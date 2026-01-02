@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  --color-primary: #3ecf8e;
+  --color-secondary: #1c1c1c;
+  --color-border: #2e2e2e;
+  --color-muted: #888888;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Base button styles */
+.btn {
+  @apply px-6 py-3 rounded-lg font-medium transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+}
+
+.btn-primary {
+  @apply bg-primary text-black hover:opacity-90;
+}
+
+.btn-secondary {
+  @apply bg-secondary border border-border hover:bg-border;
+}
+
+.btn-ghost {
+  @apply bg-transparent hover:bg-secondary;
+}
+
+/* Input styles */
+.input {
+  @apply w-full bg-background border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-primary transition-colors;
 }
