@@ -13,6 +13,7 @@
     "@clerk/themes": "^2.4.46",
     "@react-google-maps/api": "^2.20.8",
     "@supabase/supabase-js": "^2.89.0",
+    "expo": "^54.0.31",
     "next": "16.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",

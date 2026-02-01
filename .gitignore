@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# expo
+.expo/
+
+# nested node_modules
+MyApp/node_modules/

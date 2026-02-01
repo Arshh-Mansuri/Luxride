@@ -1,23 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import PlacesInput from "@/components/PlacesInput";
 
-// TypeScript interface for location data
 interface LocationData {
   address: string;
   placeData?: google.maps.places.PlaceResult;
 }
 
 export default function Home() {
+  const router = useRouter();
   const [pickup, setPickup] = useState<LocationData>({ address: "" });
   const [dropoff, setDropoff] = useState<LocationData>({ address: "" });
 
+  const handleGetQuote = () => {
+    if (!pickup.placeData || !dropoff.placeData) return;
+
+    const pickupLat = pickup.placeData.geometry?.location?.lat();
+    const pickupLng = pickup.placeData.geometry?.location?.lng();
+    const dropoffLat = dropoff.placeData.geometry?.location?.lat();
+    const dropoffLng = dropoff.placeData.geometry?.location?.lng();
+
+    const params = new URLSearchParams({
+      pickup: pickup.address,
+      dropoff: dropoff.address,
+      pickupLat: pickupLat?.toString() || "",
+      pickupLng: pickupLng?.toString() || "",
+      dropoffLat: dropoffLat?.toString() || "",
+      dropoffLng: dropoffLng?.toString() || "",
+    });
+
+    router.push(`/dashboard?${params.toString()}`);
+  };
+
   return (
     <div className="min-h-screen">
-      {/* Navbar */}
       {/* Navbar */}
       <nav className="flex items-center justify-between px-4 py-4 md:px-8 lg:px-12 border-b border-border">
         <Link href="/" className="text-xl md:text-2xl font-bold">
@@ -91,7 +111,6 @@ export default function Home() {
             </h2>
 
             <div className="space-y-4">
-              {/* Pickup - Google Places Autocomplete */}
               <PlacesInput
                 label="Pickup Location"
                 placeholder="Enter pickup address in Sydney"
@@ -101,7 +120,6 @@ export default function Home() {
                 }
               />
 
-              {/* Dropoff - Google Places Autocomplete */}
               <PlacesInput
                 label="Drop-off Location"
                 placeholder="Enter drop-off address in Sydney"
@@ -111,8 +129,8 @@ export default function Home() {
                 }
               />
 
-              {/* Button only enabled when both places selected from dropdown */}
               <button
+                onClick={handleGetQuote}
                 disabled={!pickup.placeData || !dropoff.placeData}
                 className="btn btn-primary w-full mt-2"
               >
@@ -138,7 +156,6 @@ export default function Home() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
-            {/* Feature 1 */}
             <div className="bg-secondary border border-border rounded-xl p-5 md:p-6 text-center">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <span className="text-primary text-xl">🚗</span>
@@ -150,7 +167,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Feature 2 */}
             <div className="bg-secondary border border-border rounded-xl p-5 md:p-6 text-center">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <span className="text-primary text-xl">💳</span>
@@ -162,7 +178,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Feature 3 */}
             <div className="bg-secondary border border-border rounded-xl p-5 md:p-6 text-center">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <span className="text-primary text-xl">⏱️</span>
@@ -188,7 +203,6 @@ export default function Home() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {/* Step 1 */}
             <div className="text-center">
               <div className="w-10 h-10 bg-primary text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold">
                 1
@@ -199,7 +213,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Step 2 */}
             <div className="text-center">
               <div className="w-10 h-10 bg-primary text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold">
                 2
@@ -211,7 +224,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Step 3 */}
             <div className="text-center">
               <div className="w-10 h-10 bg-primary text-black rounded-full flex items-center justify-center mx-auto mb-4 font-bold">
                 3
